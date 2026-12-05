@@ -27,11 +27,12 @@ int main(int argc, char **argv) {
         return 1;
     }
 
-    char *password = getenv("REDIS_PASSWORD");
+    const char *env_pw = getenv("REDIS_PASSWORD");
+    char *password = (env_pw && *env_pw) ? (char *)env_pw : get_config(&cfg, "requirepass");
     if (password) {
         set_required_password(password);
     } else {
-        log_err("Redis password initialization failed");
+        log_err("Redis password initialization failed. Runs with noauth");
     }
 
     aof_handler aof_handler;

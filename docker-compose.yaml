@@ -1,20 +1,22 @@
 services:
   redis:
-    build: ./cmake-build-wsl
+    build:
+      context: ./redis-clone-build
+      dockerfile: ../Dockerfile
     image: redis-clone:local
     container_name: redis-clone
     restart: unless-stopped
     ports:
       - "127.0.0.1:6379:6379"
-    environment:
-      REDIS_PASSWORD: ${REDIS_PASSWORD}
     volumes:
       - redis_data:/data
     healthcheck:
       test: ["CMD-SHELL", "echo PING | redis_cli | grep -q PONG"]
-      interval: 10s
+      interval: 30s
       timeout: 3s
-      retries: 5
+      retries: 1
+    env_file:
+      - .env
 
 volumes:
   redis_data:

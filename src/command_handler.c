@@ -5,6 +5,7 @@
 #include <string.h>
 
 #include <command_handler.h>
+#include <log.h>
 #include <redis_object.h>
 #include <data_types/set.h>
 #include <data_types/sorted_set.h>
