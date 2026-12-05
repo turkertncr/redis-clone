@@ -1,6 +1,7 @@
 #ifndef REDIS_CLONE_SERVER_H
 #define REDIS_CLONE_SERVER_H
-#include "redis_db.h"
+
+#include <redis_db.h>
 
 #ifdef _WIN32
 #include <winsock2.h>

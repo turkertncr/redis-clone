@@ -665,9 +665,14 @@ static void lindex_command(resp_value *args, redis_db *db, sds *out) {
     *out = sdsappendlen(*out, "\r\n", 2);
 }
 
+static void dbsize_command(resp_value *args, redis_db *db, sds *out) {
+    append_fmt(out, ":%d\r\n", db->dict->size);
+}
+
 static command commands[] = {
     {"PING", -1, ping_command, CMD_NOAUTH},
     {"ECHO", 2, echo_command},
+    {"DBSIZE", 1, dbsize_command},
 
     {"EXISTS", -2, exists_command},
     {"DEL", -2, del_command, CMD_WRITE},

@@ -37,3 +37,4 @@ appendonly.aof
 benchmark.txt
 test.txt
 task.md
+.env

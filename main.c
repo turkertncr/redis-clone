@@ -6,6 +6,7 @@
 #include <aof_handler.h>
 #include <command_handler.h>
 #include <log.h>
+#include <stdlib.h>
 #ifndef _WIN32
 #include <signal.h>
 #endif
@@ -26,9 +27,11 @@ int main(int argc, char **argv) {
         return 1;
     }
 
-    char *password = get_config(&cfg, "requirepass");
+    char *password = getenv("REDIS_PASSWORD");
     if (password) {
         set_required_password(password);
+    } else {
+        log_err("Redis password initialization failed");
     }
 
     aof_handler aof_handler;

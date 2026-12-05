@@ -8,6 +8,7 @@
 #include <queue.h>
 #include <redis_object.h>
 #include <resp_parser.h>
+#include <signal.h>
 #include <arpa/inet.h>
 
 #include "util.h"
@@ -195,7 +196,10 @@ int init_socket(redis_db *db, queue *q)
     long long last_cycle = current_time_ms();
     while (1) {
         int poll_result = poll(fds, nfds, 100);
-        if (poll_result < 0) break;
+        if (poll_result < 0) {
+            if (errno == EINTR) continue;
+            break;
+        }
 
         if (fds[0].revents & POLLIN) {
             struct sockaddr_in temp_addr;
@@ -364,6 +368,11 @@ int init_socket(redis_db *db, queue *q)
             do_expire_cycle(db, q, 25);
             last_cycle = now;
         }
+    }
+
+    long long deadline = current_time_ms() + 500;
+    while (current_time_ms() < deadline) {
+
     }
 
     closesocket(server_socket);
