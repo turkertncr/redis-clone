@@ -1,6 +1,6 @@
 services:
   redis:
-    build: ./redis_clone
+    build: ./cmake-build-wsl
     image: redis-clone:local
     container_name: redis-clone
     restart: unless-stopped
