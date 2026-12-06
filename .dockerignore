@@ -1,0 +1,21 @@
+# Keep the build context to sources only. .env holds the password and must
+# never end up in an image layer.
+.env
+.env.*
+.git
+.github
+.idea
+.vs
+.claude
+redis-clone-build
+cmake-build-*
+build
+out
+tests
+*.aof
+*.aof.example
+*.md
+benchmark.txt
+test.txt
+task.md
+docker-compose.yaml

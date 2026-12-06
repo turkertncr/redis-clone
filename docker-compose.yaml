@@ -1,8 +1,7 @@
 services:
   redis:
     build:
-      context: ./redis-clone-build
-      dockerfile: ../Dockerfile
+      context: .
     image: redis-clone:local
     container_name: redis-clone
     restart: unless-stopped
