@@ -370,11 +370,6 @@ int init_socket(redis_db *db, queue *q)
         }
     }
 
-    long long deadline = current_time_ms() + 500;
-    while (current_time_ms() < deadline) {
-
-    }
-
     closesocket(server_socket);
     WSACleanup();
 
