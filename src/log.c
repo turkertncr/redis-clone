@@ -5,6 +5,12 @@
 #include <util.h>
 #include <stdarg.h>
 
+#ifdef _WIN32
+static struct tm* localtime_r(const time_t *timer, struct tm *buf) {
+    return (localtime_s(buf, timer) == 0) ? buf : NULL;
+}
+#endif
+
 static const char *lvltostr(log_level lvl) {
     switch (lvl) {
         case INFO: return "INFO";

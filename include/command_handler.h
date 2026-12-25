@@ -3,7 +3,10 @@
 
 #include <resp_parser.h>
 #include <server.h>
+#ifdef _WIN32
+#else
 #include <netinet/in.h>
+#endif
 
 typedef struct {
     sds out;

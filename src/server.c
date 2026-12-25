@@ -8,10 +8,8 @@
 #include <queue.h>
 #include <redis_object.h>
 #include <resp_parser.h>
-#include <signal.h>
-#include <arpa/inet.h>
 
-#include "util.h"
+#include <util.h>
 
 #ifdef _WIN32
 #ifndef _WIN32_WINNT
@@ -146,7 +144,7 @@ int init_socket(redis_db *db, queue *q)
     int client_size;
 
     WSADATA wsa;
-    printf("Initializing Winsock...\n");
+    log_info("Initializing Winsock...");
     if (WSAStartup(MAKEWORD(2,2), &wsa) != 0) {
         printf("Failed. Error Code : %d\n", WSAGetLastError());
         return 1;
